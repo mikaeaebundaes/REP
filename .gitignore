@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+.kotlin/
+.idea/
+local.properties
+local.env.ps1
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
