@@ -18,7 +18,10 @@ data class RoutineState(
 )
 
 @HiltViewModel
-class RoutineViewModel @Inject constructor(private val dao: RoutineDao) : ViewModel() {
+class RoutineViewModel @Inject constructor(
+    private val dao: RoutineDao,
+    sample: SampleRoutine
+) : ViewModel() {
     private val mutable = MutableStateFlow(RoutineState())
     val state = mutable.asStateFlow()
     private val writes = Channel<List<RoutineItem>>(Channel.CONFLATED)
@@ -26,7 +29,7 @@ class RoutineViewModel @Inject constructor(private val dao: RoutineDao) : ViewMo
     init {
         viewModelScope.launch {
             try {
-                mutable.value = RoutineState(dao.load("Pierna").ifEmpty { sampleRoutine })
+                mutable.value = RoutineState(dao.load(sample.title).ifEmpty { sample.items })
             } catch (_: SQLiteException) {
                 mutable.value = RoutineState(error = true)
             }

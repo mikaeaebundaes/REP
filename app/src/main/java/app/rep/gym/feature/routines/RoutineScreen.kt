@@ -10,12 +10,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.rep.gym.R
 import app.rep.gym.core.design.RepTheme
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -33,17 +36,17 @@ fun RoutineScreen(state: RoutineState, move: (Int, Int) -> Unit, save: () -> Uni
             .padding(horizontal = 20.dp, vertical = 24.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("REP", color = palette.onSurface, fontSize = 28.sp, fontWeight = FontWeight.Black)
-            Text(".", color = palette.primary, fontSize = 28.sp, fontWeight = FontWeight.Black)
+            Text(stringResource(R.string.brand_name), color = palette.onSurface, fontSize = 28.sp, fontWeight = FontWeight.Black)
+            Text(stringResource(R.string.brand_dot), color = palette.primary, fontSize = 28.sp, fontWeight = FontWeight.Black)
             Spacer(Modifier.weight(1f))
-            Text("MI RUTINA", color = palette.primary, style = type.labelLarge, letterSpacing = 2.sp)
+            Text(stringResource(R.string.my_routine), color = palette.primary, style = type.labelLarge, letterSpacing = 2.sp)
         }
         Spacer(Modifier.height(36.dp))
-        Text("Pierna", style = type.headlineLarge, color = palette.onSurface)
+        Text(stringResource(R.string.leg_routine), style = type.headlineLarge, color = palette.onSurface)
         Spacer(Modifier.height(8.dp))
-        Text("Arrastra las barras o tócalas para cambiar el orden.", color = palette.onSurfaceVariant)
+        Text(stringResource(R.string.reorder_hint), color = palette.onSurfaceVariant)
         Spacer(Modifier.height(20.dp))
-        if (state.error) Text("No se pudo acceder a la rutina.", color = palette.error)
+        if (state.error) Text(stringResource(R.string.routine_access_error), color = palette.error)
         LazyColumn(state = scroll, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             itemsIndexed(state.items, key = { _, item -> item.id }) { index, item ->
                 ReorderableItem(reorder, key = item.id) { dragging ->
@@ -58,20 +61,24 @@ fun RoutineScreen(state: RoutineState, move: (Int, Int) -> Unit, save: () -> Uni
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f)) {
                             Text(item.name, color = palette.onSurface, style = type.titleMedium)
-                            Text("${item.machine} · ${item.sets} × ${item.reps}", color = palette.onSurfaceVariant)
+                            Text(
+                                stringResource(R.string.exercise_summary, item.machine, item.sets, item.reps),
+                                color = palette.onSurfaceVariant
+                            )
                         }
                         Box {
+                            val moveLabel = stringResource(R.string.move_exercise, item.name)
                             IconButton(
                                 onClick = { menu = true },
                                 modifier = Modifier.draggableHandle(onDragStopped = { save() })
-                                    .semantics { contentDescription = "Mover ${item.name}" }
+                                    .semantics { contentDescription = moveLabel }
                             ) {
                                 Text("≡", color = palette.primary, fontSize = 28.sp)
                             }
                             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                                listOf(-1 to "Subir", 1 to "Bajar").forEach { (delta, label) ->
+                                listOf(-1 to R.string.move_up, 1 to R.string.move_down).forEach { (delta, label) ->
                                     DropdownMenuItem(
-                                        text = { Text(label) },
+                                        text = { Text(stringResource(label)) },
                                         enabled = index + delta in state.items.indices,
                                         onClick = {
                                             menu = false
@@ -92,5 +99,6 @@ fun RoutineScreen(state: RoutineState, move: (Int, Int) -> Unit, save: () -> Uni
 @Preview
 @Composable
 private fun RoutinePreview() {
-    RepTheme { RoutineScreen(RoutineState(sampleRoutine), { _, _ -> }, {}) }
+    val sample = SampleRoutine(LocalContext.current)
+    RepTheme { RoutineScreen(RoutineState(sample.items), { _, _ -> }, {}) }
 }

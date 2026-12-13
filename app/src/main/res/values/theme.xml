@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">REP.</string>
     <style name="Theme.Rep" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">#060606</item>
         <item name="android:fontFamily">sans</item>

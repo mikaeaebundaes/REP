@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">REP.</string>
+    <string name="brand_name">REP</string>
+    <string name="brand_dot">.</string>
+    <string name="my_routine">MI RUTINA</string>
+    <string name="leg_routine">Pierna</string>
+    <string name="reorder_hint">Arrastra las barras o tócalas para cambiar el orden.</string>
+    <string name="routine_access_error">No se pudo acceder a la rutina.</string>
+    <string name="exercise_summary">%1$s · %2$d × %3$d</string>
+    <string name="move_exercise">Mover %1$s</string>
+    <string name="move_up">Subir</string>
+    <string name="move_down">Bajar</string>
+    <string name="squat">Sentadilla</string>
+    <string name="romanian_deadlift">Peso muerto rumano</string>
+    <string name="leg_press">Prensa de pierna</string>
+    <string name="smith_machine">Smith</string>
+    <string name="free_barbell">Barra libre</string>
+    <string name="incline_leg_press">Prensa 45°</string>
+</resources>
