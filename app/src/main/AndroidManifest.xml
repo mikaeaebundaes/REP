@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:name=".RepApp" android:label="@string/app_name"
         android:icon="@drawable/ic_rep" android:theme="@style/Theme.Rep"
-        android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules"
+        android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:supportsRtl="true">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
