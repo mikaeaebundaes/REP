@@ -45,8 +45,11 @@ dependencies {
     implementation(libs.room.runtime)
     ksp(libs.room.compiler)
     testImplementation(libs.junit)
+    testImplementation(libs.coroutines.test)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.test)
+    androidTestImplementation(libs.compose.test.accessibility)
     androidTestImplementation(libs.android.junit)
+    androidTestImplementation(libs.espresso)
     debugImplementation(libs.compose.test.manifest)
 }
