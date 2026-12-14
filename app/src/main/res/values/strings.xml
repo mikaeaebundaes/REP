@@ -4,16 +4,41 @@
     <string name="brand_dot">.</string>
     <string name="my_routine">MI RUTINA</string>
     <string name="leg_routine">Pierna</string>
-    <string name="reorder_hint">Arrastra las barras o tócalas para cambiar el orden.</string>
+    <string name="reorder_hint">Toca un ejercicio para editarlo. Arrastra las barras o tócalas para cambiar el orden.</string>
     <string name="routine_access_error">No se pudo acceder a la rutina.</string>
     <string name="exercise_summary">%1$s · %2$d × %3$d</string>
+    <string name="edit_exercise">Editar %1$s</string>
     <string name="move_exercise">Mover %1$s</string>
     <string name="move_up">Subir</string>
     <string name="move_down">Bajar</string>
+    <string name="exercise_saved">Se guardaron los cambios de %1$s.</string>
     <string name="squat">Sentadilla</string>
     <string name="romanian_deadlift">Peso muerto rumano</string>
     <string name="leg_press">Prensa de pierna</string>
     <string name="smith_machine">Smith</string>
     <string name="free_barbell">Barra libre</string>
     <string name="incline_leg_press">Prensa 45°</string>
+    <string-array name="default_machines">
+        <item>Mancuernas</item>
+        <item>Polea baja</item>
+        <item>Peso corporal</item>
+    </string-array>
+
+    <!-- Exercise editor -->
+    <string name="edit_exercise_title">EDITAR EJERCICIO</string>
+    <string name="close">Cerrar</string>
+    <string name="machine_label">Máquina o equipo</string>
+    <string name="other_machine">Otra máquina…</string>
+    <string name="machine_name_label">Nombre de la máquina</string>
+    <string name="sets_label">Series</string>
+    <string name="reps_label">Repeticiones</string>
+    <string name="exercise_limits">1–12 series · 1–999 repeticiones</string>
+    <string name="machine_required">Escribe el nombre de la máquina.</string>
+    <string name="sets_out_of_range">Escribe un número entero de 1 a 12.</string>
+    <string name="reps_out_of_range">Escribe un número entero de 1 a 999.</string>
+    <string name="save_failed">No se pudo guardar. Tus cambios siguen aquí.</string>
+    <string name="save_changes">Guardar cambios</string>
+    <string name="saving">Guardando…</string>
+    <string name="retry">Reintentar</string>
+    <string name="cancel">Cancelar</string>
 </resources>

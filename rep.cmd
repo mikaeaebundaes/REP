@@ -13,10 +13,10 @@ if /i "%~1"=="codex" goto codex
 if /i "%~1"=="emulator" goto emulator
 if /i "%~1"=="doctor" goto doctor
 if "%~1"=="" goto default
-call gradlew.bat %*
+call "%~dp0gradlew.bat" %*
 exit /b %errorlevel%
 :default
-call gradlew.bat assembleDebug testDebugUnitTest
+call "%~dp0gradlew.bat" assembleDebug testDebugUnitTest
 exit /b %errorlevel%
 :studio
 start "" "%STUDIO%\bin\studio64.exe" "%CD%"
@@ -37,5 +37,5 @@ emulator.exe -list-avds
 git --version
 claude --version
 codex --version
-call gradlew.bat --version
+call "%~dp0gradlew.bat" --version
 exit /b %errorlevel%

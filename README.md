@@ -1,6 +1,6 @@
 # REP.
 
-Aplicación nativa para Android enfocada en el seguimiento de entrenamientos. Este primer corte muestra una rutina de pierna de ejemplo. Arrastra el asa de una fila o tócala para subir y bajar el ejercicio. Room conserva el orden en el dispositivo. Los datos de los prototipos del chat no se importan.
+Aplicación nativa para Android enfocada en el seguimiento de entrenamientos. Este primer corte muestra una rutina de pierna de ejemplo. Arrastra el asa de una fila o tócala para subir y bajar el ejercicio. Toca el nombre para cambiar la máquina, las series y las repeticiones. Room conserva el orden y los cambios en el dispositivo. Los datos de los prototipos del chat no se importan.
 
 ## Empezar en Windows
 
